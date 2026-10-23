@@ -496,6 +496,36 @@
           "maker": "レックマウントプラス",
           "price": 1996,
           "note": "衝撃振動吸収（Moto12用）"
+        },
+        {
+          "name": "ループ パワーショット 80ml LP-15",
+          "maker": "SurLuster（シュアラスター）",
+          "price": 619,
+          "quantity": 2,
+          "received_date": "2026-10-18",
+          "note": "80ml×2本 / ガソリン添加剤・4サイクルバイク用 / 2026-10-18到着 / Amazon購入（1本¥619）",
+          "image": "https://www.surluster.jp/wp-content/uploads/2024/11/LP-15_header.jpg",
+          "imageSource": "https://www.surluster.jp/product/loop/looppowershot80ml/"
+        },
+        {
+          "name": "シートバッグ PRO2 Sサイズ DH-757（26211）",
+          "maker": "Henly Begins（DAYTONA）",
+          "price": 13766,
+          "received_date": "2026-10-23",
+          "color": "ブラック",
+          "note": "20〜26L可変 / 2.1kg / 日帰り〜1泊用 / 2026-10-23到着 / Amazon購入。既存のPRO2 Lとは別サイズ",
+          "image": "https://www.daytona.co.jp/files_thumbnail/co/product_Image/26211_01.jpg/600.jpg",
+          "imageSource": "https://www.daytona.co.jp/products/detail/26211/"
+        },
+        {
+          "name": "リアメンテナンススタンド L型 TD7002-B",
+          "maker": "Toolsisland（ツールズアイランド）",
+          "price": 4680,
+          "received_date": "2026-10-18",
+          "color": "ブラック",
+          "note": "後輪用 / L型アダプター / 組立不要・一体型 / 2026-10-18到着 / Amazon購入（商品名表記TDT7002-B）",
+          "image": "https://item-shopping.c.yimg.jp/i/n/stepforward_td7002-b",
+          "imageSource": "https://store.shopping.yahoo.co.jp/stepforward/td7002-b.html"
         }
       ],
       "photos": {
@@ -5412,9 +5442,10 @@
           "price": 20000,
           "purchase_date": "2026-10-05",
           "color": "ブラック",
-          "note": "80×80cm / 約400g / 耐熱温度600℃ / 両面シリコンコーティング / 薪バッグ兼用 / 収納ケース付き / ふるさと納税（さいたま市・寄付20,000円） / 2026-10-05申込",
+          "note": "80×80cm / 約400g / 耐熱温度600℃ / 両面シリコンコーティング / 薪バッグ兼用 / 収納ケース付き / ふるさと納税（さいたま市・寄付20,000円） / 2026-10-05申込 / 2026-11-10〜11お届け予定（2026-10-24時点・未着）",
           "image": "https://tokyocrafts.jp/cdn/shop/files/tc-037_bonfiresheet_08image_004-992072_1400x.jpg?v=1729154273",
-          "imageSource": "https://tokyocrafts.jp/products/products-037-bonfiresheet"
+          "imageSource": "https://tokyocrafts.jp/products/products-037-bonfiresheet",
+          "expected_delivery_date": "2026-11-10/2026-11-11"
         }
       ],
       "photos": {
@@ -5765,6 +5796,16 @@
           "note": "全長350×幅300×高さ30mm / 約240g / 鉄（クロムめっき） / 2026-03-15購入",
           "image": "https://store.captainstag.net/html/upload/save_image/UG-2009.jpg",
           "imageSource": "https://store.captainstag.net/products/detail/6374"
+        },
+        {
+          "name": "大型風防板 60cm ブラック",
+          "maker": "WAKU FIMAC",
+          "price": 2682,
+          "received_date": "2026-10-15",
+          "color": "ブラック",
+          "note": "折りたたみ式・8枚パネル / 高さ約60cm・展開幅約120cm / 焚き火・ストーブの風よけ / 収納袋付き / 2026-10-15到着 / Amazon購入",
+          "image": "https://item-shopping.c.yimg.jp/i/n/sasukeproject_10004776",
+          "imageSource": "https://store.shopping.yahoo.co.jp/sasukeproject/10004776.html"
         }
       ],
       "photos": {
@@ -6228,9 +6269,10 @@
           "price": 19000,
           "purchase_date": "2026-10-05",
           "color": "ブラック",
-          "note": "マクライト2向け / 厚さ5mm / 鋳鉄（FCD450） / 約1.87kg / ふるさと納税（さいたま市・寄付19,000円） / 2026-10-05申込",
+          "note": "マクライト2向け / 厚さ5mm / 鋳鉄（FCD450） / 約1.87kg / ふるさと納税（さいたま市・寄付19,000円） / 2026-10-05申込 / 2026-11-10〜11お届け予定（2026-10-24時点・未着）",
           "image": "https://cdn.shopify.com/s/files/1/0555/7901/7408/files/FE2_2_f1ecd2c6-74db-4d8f-900f-04afe98fa32b.webp?v=1748313278",
-          "imageSource": "https://tokyocrafts.jp/products/products-039-renteppan"
+          "imageSource": "https://tokyocrafts.jp/products/products-039-renteppan",
+          "expected_delivery_date": "2026-11-10/2026-11-11"
         }
       ],
       "photos": {
