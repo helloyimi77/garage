@@ -239,8 +239,11 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .shoe-card{cursor:default}
 .shoe-card:hover{border-color:var(--line)}
 .shoe-card .photo{aspect-ratio:2/1;background:var(--tint)}
-.shoe-card .photo:has(img){background:#fff}
-.shoe-card .photo img{object-fit:contain;padding:6px}
+.shoe-card[data-shoe-category="boot"] .photo{aspect-ratio:4/3}
+.shoe-card .photo:has(img:not([hidden])){background:#fff}
+.shoe-card .photo img{position:absolute;inset:0;object-fit:contain;padding:8px}
+.shoe-card .photo img[hidden],.shoe-card .photo:has(img:not([hidden])) .glyph{display:none}
+.shoe-card .photo-note{display:block;margin-top:5px;font-size:12px;color:var(--ink-2)}
 .shoe-section-title{grid-column:1/-1;margin:12px 0 0;font-size:16px}
 @media (max-width:480px){
   .groupseg button{padding-inline:12px}
@@ -325,14 +328,14 @@ const SHOE_ITEMS = [
   {"category":"boot","maker":"BARNEYS NEW YORK","name":"BOEMOS サイドジップ付きスエードブーツ","color":"ベージュ","size":"41（26 cm）","photo":"images/shoes/barneys-boemos.webp"},
   {"category":"boot","maker":"BALLY","name":"CUSAGO-T レースアップブーツ","color":"黒","size":"41","photo":"images/shoes/bally-cusago.webp"},
   {"category":"boot","maker":"BALLY","name":"レザー×スエード レースアップブーツ","color":"黒","size":"41.5","photo":"images/shoes/bally-leather-suede.webp"},
-  {"category":"loafer","maker":"REGAL","name":"ローファー","color":"黒"},
+  {"category":"loafer","maker":"REGAL","name":"ローファー","color":"黒","source":"https://www.regal.co.jp/features/detail/regal/240124-ml-basicloafers","photoNote":"型番未確認","sourceLabel":"REGALのローファー特集"},
   {"category":"loafer","maker":"BALLY","name":"PIER-U モカシン","color":"フォッシル（クリーム系）","size":"7E（26 cm）","photo":"images/shoes/bally-pier-u.webp"},
-  {"category":"sneaker","maker":"NIKE","name":"Air Max 95 By You","color":"黒（カスタム配色）","size":"26 cm"},
-  {"category":"sneaker","maker":"New Balance","name":"1500","color":"グレー","size":"26 cm"},
-  {"category":"other","maker":"MERRELL","name":"JUNGLE MOC 2.0","color":"DUSTY OLIVE","size":"26 cm"},
+  {"category":"sneaker","maker":"NIKE","name":"Air Max 95 By You","color":"黒（カスタム配色）","size":"26 cm","source":"https://www.nike.com/jp/u/custom-nike-air-max-95-by-you-10001245","photoNote":"カスタム配色のため実物写真待ち","sourceLabel":"NIKE By You公式"},
+  {"category":"sneaker","maker":"New Balance","name":"1500","color":"グレー","size":"26 cm","photo":"https://nb.scene7.com/is/image/NB/u1500pgl_nb_02_i?$pdpflexf2$=&hei=440&wid=440","source":"https://shop.newbalance.jp/pd/U1500-PGL-JP.html","photoNote":"参考画像：U1500PGL（手持ちの品番未確認）"},
+  {"category":"other","maker":"MERRELL","name":"JUNGLE MOC 2.0","color":"DUSTY OLIVE","size":"26 cm","photo":"https://merrell.jp/cdn/shop/files/DUSTYOLIVE_1_042893b1-0232-4f1a-b489-c6d714f0076e.jpg?v=1688352083&width=700","source":"https://merrell.jp/collections/mens_town-use/products/mens_jungle-moc-20?variant=40846908588075"},
   {"category":"other","maker":"COLE HAAN","name":"ZERØGRAND WING OX","color":"アイボリースエード","size":"9","photo":"images/shoes/cole-haan-zerogrand.webp"},
-  {"category":"wishlist","maker":"Dr. Martens","name":"ADRIAN HDW タッセルローファー","color":"チェリーレッド","size":"UK7（26 cm）"},
-  {"category":"wishlist","maker":"Dr. Martens","name":"BUZZ 5ホール シューズ","color":"クリーム×黒","size":"UK7（26 cm）"}
+  {"category":"wishlist","maker":"Dr. Martens","name":"ADRIAN HDW タッセルローファー","color":"チェリーレッド","size":"UK7（26 cm）","photo":"https://jp.drmartens.com/on/demandware.static/-/Sites-itemmaster_dmj_jp/ja_JP/dw56212cf6/large/ARCADIA_ADRIAN_HDW_CHERRYRED/ARCADIA_ADRIAN_HDW_CHERRYRED.jpg","source":"https://jp.drmartens.com/190665839616.html"},
+  {"category":"wishlist","maker":"Dr. Martens","name":"BUZZ 5ホール シューズ","color":"クリーム×黒","size":"UK7（26 cm）","photo":"https://jp.drmartens.com/on/demandware.static/-/Sites-itemmaster_dmj_jp/ja_JP/dw9a2d0e04/large/SNAKEPRINTGLOSS_BUZZ_5I_CREAMBLACK/SNAKEPRINTGLOSS_BUZZ_5I_CREAMBLACK.jpg","source":"https://jp.drmartens.com/SNAKEPRINTGLOSS_BUZZ_5I_CREAMBLACK.html"}
 ];
 const SHOE_CATS = {
   all: {label:'すべて'},
@@ -939,10 +942,12 @@ function renderGrid(){
       if(!rows.length) return '';
       const c = SHOE_CATS[key];
       return `<h2 class="shoe-section-title">${c.label}（${rows.length}足）</h2>` + rows.map(x=>
-        `<article class="card shoe-card">
-          <div class="photo" style="--tint:${c.tint}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">${c.glyph}</span>`}</div>
+        `<article class="card shoe-card" data-shoe-category="${key}">
+          <div class="photo" style="--tint:${c.tint}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">` : ``}<span class="glyph" aria-hidden="true">${c.glyph}</span></div>
           <div class="body"><div class="maker">${esc(x.maker)}</div><h3 class="name">${esc(x.name)}</h3>
-          <div class="grade">${x.status==='pending'?'詳細未登録':[x.color,x.size].filter(Boolean).map(esc).join(' / ')}</div></div>
+          <div class="grade">${x.status==='pending'?'詳細未登録':[x.color,x.size].filter(Boolean).map(esc).join(' / ')}</div>
+          ${x.photoNote?`<small class="photo-note">${esc(x.photoNote)}</small>`:''}
+          ${x.source?`<a class="photo-note" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(x.sourceLabel||'公式商品ページ・画像出典')}</a>`:''}</div>
          </article>`).join('');
     }).join('') || '<div class="empty">この分類に登録はありません。</div>';
     return;
