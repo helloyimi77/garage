@@ -239,7 +239,8 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .shoe-card{cursor:default}
 .shoe-card:hover{border-color:var(--line)}
 .shoe-card .photo{aspect-ratio:2/1;background:var(--tint)}
-.shoe-card .photo img{object-fit:contain}
+.shoe-card .photo:has(img){background:#fff}
+.shoe-card .photo img{object-fit:contain;padding:6px}
 .shoe-section-title{grid-column:1/-1;margin:12px 0 0;font-size:16px}
 @media (max-width:480px){
   .groupseg button{padding-inline:12px}
@@ -321,16 +322,16 @@ const CATS = {
 };
 // The public shoe closet stores model, color and size only.
 const SHOE_ITEMS = [
-  {"category":"boot","maker":"BARNEYS NEW YORK","name":"BOEMOS サイドジップ付きスエードブーツ","color":"ベージュ","size":"41（26 cm）"},
-  {"category":"boot","maker":"BALLY","name":"CUSAGO-T レースアップブーツ","color":"黒","size":"41"},
-  {"category":"boot","maker":"BALLY","name":"レザー×スエード レースアップブーツ","color":"黒","size":"41.5"},
+  {"category":"boot","maker":"BARNEYS NEW YORK","name":"BOEMOS サイドジップ付きスエードブーツ","color":"ベージュ","size":"41（26 cm）","photo":"images/shoes/barneys-boemos.webp"},
+  {"category":"boot","maker":"BALLY","name":"CUSAGO-T レースアップブーツ","color":"黒","size":"41","photo":"images/shoes/bally-cusago.webp"},
+  {"category":"boot","maker":"BALLY","name":"レザー×スエード レースアップブーツ","color":"黒","size":"41.5","photo":"images/shoes/bally-leather-suede.webp"},
   {"category":"boot","maker":"BARNEYS NEW YORK","name":"ブーツ（もう1足）","status":"pending"},
   {"category":"loafer","maker":"REGAL","name":"ローファー","color":"黒"},
-  {"category":"loafer","maker":"BALLY","name":"PIER-U モカシン","color":"フォッシル（クリーム系）","size":"7E（26 cm）"},
+  {"category":"loafer","maker":"BALLY","name":"PIER-U モカシン","color":"フォッシル（クリーム系）","size":"7E（26 cm）","photo":"images/shoes/bally-pier-u.webp"},
   {"category":"sneaker","maker":"NIKE","name":"Air Max 95 By You","color":"黒（カスタム配色）","size":"26 cm"},
   {"category":"sneaker","maker":"New Balance","name":"1500","color":"グレー","size":"26 cm"},
   {"category":"other","maker":"MERRELL","name":"JUNGLE MOC 2.0","color":"DUSTY OLIVE","size":"26 cm"},
-  {"category":"other","maker":"COLE HAAN","name":"ZERØGRAND WING OX","color":"アイボリースエード","size":"9"},
+  {"category":"other","maker":"COLE HAAN","name":"ZERØGRAND WING OX","color":"アイボリースエード","size":"9","photo":"images/shoes/cole-haan-zerogrand.webp"},
   {"category":"wishlist","maker":"Dr. Martens","name":"ADRIAN HDW タッセルローファー","color":"チェリーレッド","size":"UK7（26 cm）"},
   {"category":"wishlist","maker":"Dr. Martens","name":"BUZZ 5ホール シューズ","color":"クリーム×黒","size":"UK7（26 cm）"}
 ];
