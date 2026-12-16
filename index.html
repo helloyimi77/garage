@@ -234,6 +234,17 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   th{width:42%}
 }
 @media (prefers-reduced-motion:reduce){.drawer,.overlay{transition:none}}
+/* Shoe closet */
+.groupseg button{white-space:nowrap}
+.shoe-card{cursor:default}
+.shoe-card:hover{border-color:var(--line)}
+.shoe-card .photo{aspect-ratio:2/1;background:var(--tint)}
+.shoe-card .photo img{object-fit:contain}
+.shoe-section-title{grid-column:1/-1;margin:12px 0 0;font-size:16px}
+@media (max-width:480px){
+  .groupseg button{padding-inline:12px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -247,6 +258,7 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="groupseg" id="groupseg" role="tablist">
     <button data-g="vehicle" aria-pressed="true">🚗 乗り物</button>
     <button data-g="hobby" aria-pressed="false">⛳ 趣味</button>
+    <button data-g="shoes" aria-pressed="false">👞 下駄箱</button>
   </div>
 </div>
 
@@ -307,6 +319,29 @@ const CATS = {
   rc:       { label: '🏎️ ラジコン',      glyph: '🏎️', tint: 'var(--rc)' },
   plant:    { label: '🌿 植物',          glyph: '🌿', tint: 'var(--plant)' },
 };
+// The public shoe closet stores model, color and size only.
+const SHOE_ITEMS = [
+  {"category":"boot","maker":"BARNEYS NEW YORK","name":"BOEMOS サイドジップ付きスエードブーツ","color":"ベージュ","size":"41（26 cm）"},
+  {"category":"boot","maker":"BALLY","name":"CUSAGO-T レースアップブーツ","color":"黒","size":"41"},
+  {"category":"boot","maker":"BALLY","name":"レザー×スエード レースアップブーツ","color":"黒","size":"41.5"},
+  {"category":"boot","maker":"BARNEYS NEW YORK","name":"ブーツ（もう1足）","status":"pending"},
+  {"category":"loafer","maker":"REGAL","name":"ローファー","color":"黒"},
+  {"category":"loafer","maker":"BALLY","name":"PIER-U モカシン","color":"フォッシル（クリーム系）","size":"7E（26 cm）"},
+  {"category":"sneaker","maker":"NIKE","name":"Air Max 95 By You","color":"黒（カスタム配色）","size":"26 cm"},
+  {"category":"sneaker","maker":"New Balance","name":"1500","color":"グレー","size":"26 cm"},
+  {"category":"other","maker":"MERRELL","name":"JUNGLE MOC 2.0","color":"DUSTY OLIVE","size":"26 cm"},
+  {"category":"wishlist","maker":"Dr. Martens","name":"ADRIAN HDW タッセルローファー","color":"チェリーレッド","size":"UK7（26 cm）"},
+  {"category":"wishlist","maker":"Dr. Martens","name":"BUZZ 5ホール シューズ","color":"クリーム×黒","size":"UK7（26 cm）"}
+];
+const SHOE_CATS = {
+  all: {label:'すべて'},
+  boot: {label:'ブーツ', glyph:'🥾', tint:'#E7DED2'},
+  loafer: {label:'ローファー・モカシン', glyph:'👞', tint:'#E5D8D8'},
+  sneaker: {label:'スニーカー', glyph:'👟', tint:'#DCE6EF'},
+  other: {label:'その他', glyph:'👟', tint:'#DDE9E1'},
+  wishlist: {label:'購入候補', glyph:'✧', tint:'#E9E4D3'}
+};
+
 const VEHICLE_CATEGORY_ORDER = { car:0, bike:1, escooter:2, roadbike:3, horse:4 };
 const yen = n => (n == null || n === '' ? '—' : '¥' + Number(n).toLocaleString('ja-JP'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -843,10 +878,16 @@ async function load(){
   }
   document.getElementById('title').textContent = DATA.title || 'GARAGE';
   renderTabs(); renderSummary(); renderGrid(); renderTimeline();
-  if(location.hash && !/(access_token|refresh_token|error_description|error_code|type=)/.test(location.hash)) openDetail(location.hash.slice(1));
+  if(location.hash==='#shoe-closet') selectGroup('shoes');
+  else if(location.hash && !/(access_token|refresh_token|error_description|error_code|type=)/.test(location.hash)) openDetail(location.hash.slice(1));
 }
 
 function renderTabs(){
+  if(group==='shoes'){
+    document.getElementById('tabs').innerHTML = Object.entries(SHOE_CATS).map(([k, c]) =>
+      `<button class="tab" role="tab" data-c="${k}" aria-selected="${k===cat}">${c.label}</button>`).join('');
+    return;
+  }
   const items = DATA.vehicles.filter(v=>(v.group||'vehicle')===group);
   const present = new Set(items.map(v=>v.category));
   const allowed = GROUPS[group].cats;
@@ -855,6 +896,14 @@ function renderTabs(){
     `<button class="tab" role="tab" data-c="${k}" aria-selected="${k===cat}">${CATS[k].label}</button>`).join('');
 }
 function renderSummary(){
+  if(group==='shoes'){
+    const owned = SHOE_ITEMS.filter(x=>x.category!=='wishlist');
+    const pending = owned.filter(x=>x.status==='pending').length;
+    const wishlist = SHOE_ITEMS.length - owned.length;
+    document.getElementById('summary').innerHTML =
+      `<span><b>${owned.length}</b>足 手持ち${pending ? '（うち'+pending+'足は詳細未登録）' : ''}</span><span><b>${wishlist}</b>足 購入候補</span>`;
+    return;
+  }
   const items = DATA.vehicles.filter(v=>(v.group||'vehicle')===group);
   if(group==='hobby'){
     document.getElementById('summary').innerHTML = '';
@@ -882,6 +931,21 @@ function photoBlock(v, cls){
 }
 function renderGrid(){
   const g = document.getElementById('grid');
+  if(group==='shoes'){
+    const keys = cat==='all' ? Object.keys(SHOE_CATS).filter(key=>key!=='all' && key!=='wishlist') : [cat];
+    g.innerHTML = keys.map(key=>{
+      const rows = SHOE_ITEMS.filter(x=>x.category===key);
+      if(!rows.length) return '';
+      const c = SHOE_CATS[key];
+      return `<h2 class="shoe-section-title">${c.label}（${rows.length}足）</h2>` + rows.map(x=>
+        `<article class="card shoe-card">
+          <div class="photo" style="--tint:${c.tint}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">${c.glyph}</span>`}</div>
+          <div class="body"><div class="maker">${esc(x.maker)}</div><h3 class="name">${esc(x.name)}</h3>
+          <div class="grade">${x.status==='pending'?'詳細未登録':[x.color,x.size].filter(Boolean).map(esc).join(' / ')}</div></div>
+         </article>`).join('');
+    }).join('') || '<div class="empty">この分類に登録はありません。</div>';
+    return;
+  }
   // Hobby + all → show category aggregate cards
   if(group==='hobby' && cat==='all'){
     const items = DATA.vehicles.filter(v=>(v.group||'vehicle')==='hobby');
@@ -1579,12 +1643,16 @@ function closeDetail(){
   history.replaceState(null,'',location.pathname);
 }
 
-document.getElementById('groupseg').addEventListener('click', e=>{
-  const b = e.target.closest('button'); if(!b) return;
-  group = b.dataset.g; cat = 'all';
-  document.querySelectorAll('#groupseg button').forEach(x=>x.setAttribute('aria-pressed', x===b));
-  document.getElementById('seg').style.display = group==='hobby' ? 'none' : '';
+function selectGroup(next){
+  group = next; cat = 'all';
+  document.querySelectorAll('#groupseg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.g===group));
+  document.getElementById('seg').style.display = group==='vehicle' ? '' : 'none';
+  if(group==='shoes') history.replaceState(null,'','#shoe-closet');
+  else if(location.hash==='#shoe-closet') history.replaceState(null,'',location.pathname+location.search);
   renderTabs(); renderSummary(); renderGrid(); renderTimeline();
+}
+document.getElementById('groupseg').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-g]'); if(b) selectGroup(b.dataset.g);
 });
 document.getElementById('tabs').addEventListener('click', e=>{
   const b = e.target.closest('.tab'); if(!b) return;
